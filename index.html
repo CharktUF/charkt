@@ -528,6 +528,20 @@ nav a:hover::after {
     box-shadow: none;
 }
 
+.instagram-order-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.instagram-order-button img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
 .product-notice {
     max-width: 1250px;
     margin: 35px auto 0;
@@ -889,434 +903,6 @@ footer {
     font-size: 12px;
 }
 
-.cart-button {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 150;
-    background: #111;
-    color: #fff;
-    border: none;
-    padding: 15px 19px;
-    cursor: pointer;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.18);
-    transition:
-        transform 0.35s cubic-bezier(.22,.61,.36,1),
-        background 0.3s ease,
-        box-shadow 0.35s ease;
-}
-
-.cart-button:hover {
-    background: #292929;
-    transform: translateY(-4px);
-    box-shadow: 0 13px 30px rgba(0,0,0,0.22);
-}
-
-.cart-button:active {
-    transform: scale(0.96);
-}
-
-.cart-count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 22px;
-    height: 22px;
-    margin-left: 8px;
-    padding: 0 6px;
-    background: #fff;
-    color: #111;
-    border-radius: 50%;
-    font-size: 11px;
-    transition: transform 0.3s ease;
-}
-
-.cart-button:hover .cart-count {
-    transform: scale(1.1);
-}
-
-.cart-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 199;
-    background: rgba(0,0,0,0.38);
-    opacity: 0;
-    visibility: hidden;
-    transition:
-        opacity 0.4s ease,
-        visibility 0.4s ease;
-}
-
-.cart-overlay.open {
-    opacity: 1;
-    visibility: visible;
-}
-
-.cart-panel {
-    position: fixed;
-    top: 0;
-    right: -460px;
-    z-index: 200;
-    width: min(430px, 100%);
-    height: 100vh;
-    background: #fff;
-    display: flex;
-    flex-direction: column;
-    transition: right 0.5s cubic-bezier(.22,.61,.36,1);
-    box-shadow: -10px 0 40px rgba(0,0,0,0.12);
-}
-
-.cart-panel.open {
-    right: 0;
-}
-
-.cart-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 25px;
-    border-bottom: 1px solid #eee;
-}
-
-.cart-header h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 27px;
-    font-weight: 400;
-}
-
-.cart-close {
-    width: 38px;
-    height: 38px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    font-size: 28px;
-    border-radius: 50%;
-    transition:
-        background 0.3s ease,
-        transform 0.35s ease;
-}
-
-.cart-close:hover {
-    background: #eee;
-    transform: rotate(90deg);
-}
-
-.cart-items {
-    flex: 1;
-    overflow-y: auto;
-    padding: 10px 25px;
-}
-
-.cart-empty {
-    color: #777;
-    font-size: 14px;
-    padding: 35px 0;
-}
-
-.cart-item {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 15px;
-    padding: 20px 0;
-    border-bottom: 1px solid #eee;
-    animation: cartItemIn 0.35s ease both;
-}
-
-@keyframes cartItemIn {
-    from {
-        opacity: 0;
-        transform: translateX(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-.cart-item h3 {
-    font-family: Georgia, serif;
-    font-size: 18px;
-    font-weight: 400;
-    margin-bottom: 4px;
-}
-
-.cart-item-price {
-    color: #666;
-    font-size: 13px;
-}
-
-.cart-item-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 12px;
-}
-
-.quantity-button {
-    width: 29px;
-    height: 29px;
-    background: #fff;
-    border: 1px solid #ccc;
-    cursor: pointer;
-    transition:
-        background 0.25s ease,
-        border-color 0.25s ease,
-        transform 0.2s ease;
-}
-
-.quantity-button:hover {
-    background: #eee;
-    border-color: #999;
-}
-
-.quantity-button:active {
-    transform: scale(0.92);
-}
-
-.remove-button {
-    margin-left: 8px;
-    border: none;
-    background: transparent;
-    color: #777;
-    text-decoration: underline;
-    cursor: pointer;
-    font-size: 11px;
-    transition: color 0.25s ease;
-}
-
-.remove-button:hover {
-    color: #333;
-}
-
-.cart-item-total {
-    font-weight: 700;
-    font-size: 13px;
-}
-
-.cart-footer {
-    padding: 25px;
-    border-top: 1px solid #eee;
-    background: #fafafa;
-}
-
-.cart-total-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
-    font-weight: 700;
-}
-
-.checkout-button {
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    background: #111;
-    color: #fff;
-    border: 1px solid #111;
-    padding: 16px;
-    cursor: pointer;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    transition:
-        background 0.3s ease,
-        transform 0.35s ease,
-        box-shadow 0.35s ease;
-}
-
-.checkout-button:hover {
-    background: #292929;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-}
-
-.checkout-button:active {
-    transform: scale(0.98);
-}
-
-.checkout-note {
-    color: #777;
-    font-size: 11px;
-    line-height: 1.6;
-    margin-top: 12px;
-}
-
-.reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition:
-        opacity 0.75s cubic-bezier(.22,.61,.36,1),
-        transform 0.75s cubic-bezier(.22,.61,.36,1);
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-@media (max-width: 900px) {
-
-    header {
-        height: auto;
-        min-height: 95px;
-        padding: 17px 5%;
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    header.scrolled {
-        height: auto;
-        min-height: 75px;
-        padding: 11px 5%;
-    }
-
-    .header-logo {
-        height: auto;
-    }
-
-    .header-logo img {
-        width: 160px;
-        max-height: 50px;
-    }
-
-    header.scrolled .header-logo img {
-        width: 135px;
-        max-height: 42px;
-    }
-
-    nav {
-        gap: 20px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    header.scrolled nav {
-        gap: 17px;
-        transform: scale(0.96);
-    }
-
-    nav a {
-        font-size: 10px;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-text {
-        padding: 80px 8%;
-    }
-
-    .hero-image {
-        min-height: 450px;
-    }
-
-    .product-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .leather-product-grid {
-        max-width: 100%;
-        gap: 25px;
-    }
-
-    .about {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 70px 7%;
-    }
-
-    .about-content {
-        margin: auto;
-    }
-
-    .social-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    .feature:not(:last-child) {
-        border-right: none;
-        border-bottom: 1px solid #ddd;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 45px;
-    }
-}
-
-@media (max-width: 700px) {
-
-    .sustainability {
-        padding: 80px 6%;
-    }
-
-    .sustainability-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .sustainability-card.full {
-        grid-column: auto;
-    }
-
-    .admin-box {
-        padding: 24px 18px;
-    }
-
-    .admin-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .admin-box h2 {
-        font-size: 32px;
-    }
-}
-
-@media (max-width: 550px) {
-
-    .hero h1 {
-        font-size: 43px;
-    }
-
-    .section-heading h2 {
-        font-size: 38px;
-    }
-
-    .about-content h2 {
-        font-size: 38px;
-    }
-
-    .social-section h2 {
-        font-size: 35px;
-    }
-
-    .products {
-        padding-left: 5%;
-        padding-right: 5%;
-    }
-
-    .cart-button {
-        right: 15px;
-        bottom: 15px;
-    }
-
-    .product-notice {
-        font-size: 12px;
-        padding: 15px 17px;
-    }
-}
-
 .admin-modal {
     position: fixed;
     inset: 0;
@@ -1617,14 +1203,16 @@ footer {
                     299 kr
                 </div>
 
-                <button
-                    type="button"
-                    class="product-button add-to-cart ripple-button"
-                    data-name="Liten"
-                    data-price="299"
+                <a
+                    class="product-button instagram-order-button ripple-button"
+                    href="https://www.instagram.com/charktuf/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Beställ Liten via Instagram"
                 >
-                    LÄGG I KORGEN
-                </button>
+                    <img src="instagram.jpg" alt="">
+                    BESTÄLL VIA INSTAGRAM
+                </a>
 
             </div>
 
@@ -1652,14 +1240,16 @@ footer {
                     399 kr
                 </div>
 
-                <button
-                    type="button"
-                    class="product-button add-to-cart ripple-button"
-                    data-name="Medium"
-                    data-price="399"
+                <a
+                    class="product-button instagram-order-button ripple-button"
+                    href="https://www.instagram.com/charktuf/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Beställ Medium via Instagram"
                 >
-                    LÄGG I KORGEN
-                </button>
+                    <img src="instagram.jpg" alt="">
+                    BESTÄLL VIA INSTAGRAM
+                </a>
 
             </div>
 
@@ -1687,14 +1277,16 @@ footer {
                     499 kr
                 </div>
 
-                <button
-                    type="button"
-                    class="product-button add-to-cart ripple-button"
-                    data-name="Stor"
-                    data-price="499"
+                <a
+                    class="product-button instagram-order-button ripple-button"
+                    href="https://www.instagram.com/charktuf/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Beställ Stor via Instagram"
                 >
-                    LÄGG I KORGEN
-                </button>
+                    <img src="instagram.jpg" alt="">
+                    BESTÄLL VIA INSTAGRAM
+                </a>
 
             </div>
 
@@ -1749,14 +1341,16 @@ footer {
                     49 kr
                 </div>
 
-                <button
-                    type="button"
-                    class="product-button add-to-cart ripple-button"
-                    data-name="Läderband"
-                    data-price="49"
+                <a
+                    class="product-button instagram-order-button ripple-button"
+                    href="https://www.instagram.com/charktuf/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Beställ Läderband via Instagram"
                 >
-                    LÄGG I KORGEN
-                </button>
+                    <img src="instagram.jpg" alt="">
+                    BESTÄLL VIA INSTAGRAM
+                </a>
 
             </div>
 
@@ -2165,7 +1759,6 @@ footer {
     </div>
 
 </footer>
-
 <div class="admin-modal" id="adminModal" aria-hidden="true">
 
     <div class="admin-box">
@@ -2288,90 +1881,9 @@ footer {
 
 </div>
 
-<button
-    type="button"
-    class="cart-button ripple-button"
-    id="cartButton"
-    aria-label="Öppna kundvagn"
->
-    KORG
-
-    <span
-        class="cart-count"
-        id="cartCount"
-    >
-        0
-    </span>
-
-</button>
-
-<div
-    class="cart-overlay"
-    id="cartOverlay"
-></div>
-
-<aside
-    class="cart-panel"
-    id="cartPanel"
-    aria-label="Kundvagn"
->
-
-    <div class="cart-header">
-
-        <h2>
-            Din kundvagn
-        </h2>
-
-        <button
-            type="button"
-            class="cart-close"
-            id="cartClose"
-            aria-label="Stäng kundvagn"
-        >
-            ×
-        </button>
-
-    </div>
-
-    <div
-        class="cart-items"
-        id="cartItems"
-    ></div>
-
-    <div class="cart-footer">
-
-        <div class="cart-total-row">
-
-            <span>
-                Totalt
-            </span>
-
-            <span id="cartTotal">
-                0 kr
-            </span>
-
-        </div>
-
-        <button
-            type="button"
-            class="checkout-button ripple-button"
-            id="checkoutButton"
-        >
-            GÅ TILL BETALNING
-        </button>
-
-        <p class="checkout-note">
-            Vi på Charkt UF ser fram emot att börja sälja skärbrädor.
-            Men vi är inte riktigt där än ;)
-        </p>
-
-    </div>
-
-</aside>
-
 <script>
 
-const OWNER_PASSWORD = "CharktUF2009#Gnosjö";
+const OWNER_PASSWORD = "BYT_TILL_EGET_LÖSENORD";
 const ADMIN_STATS_KEY = "charktuf_admin_stats_v2";
 const ADMIN_TAB_KEY = "charktuf_admin_unlocked_v1";
 
@@ -2870,374 +2382,6 @@ document
 
         }
     );
-
-const CART_STORAGE_KEY =
-    "charktuf_cart";
-
-let cart =
-    JSON.parse(
-        localStorage.getItem(
-            CART_STORAGE_KEY
-        ) || "[]"
-    );
-
-const cartButton =
-    document.getElementById(
-        "cartButton"
-    );
-
-const cartPanel =
-    document.getElementById(
-        "cartPanel"
-    );
-
-const cartOverlay =
-    document.getElementById(
-        "cartOverlay"
-    );
-
-const cartClose =
-    document.getElementById(
-        "cartClose"
-    );
-
-const cartItems =
-    document.getElementById(
-        "cartItems"
-    );
-
-const cartCount =
-    document.getElementById(
-        "cartCount"
-    );
-
-const cartTotal =
-    document.getElementById(
-        "cartTotal"
-    );
-
-const checkoutButton =
-    document.getElementById(
-        "checkoutButton"
-    );
-
-function saveCart() {
-
-    localStorage.setItem(
-        CART_STORAGE_KEY,
-        JSON.stringify(cart)
-    );
-
-}
-
-function openCart() {
-
-    cartPanel.classList.add(
-        "open"
-    );
-
-    cartOverlay.classList.add(
-        "open"
-    );
-
-    document.body.style.overflow =
-        "hidden";
-}
-
-function closeCart() {
-
-    cartPanel.classList.remove(
-        "open"
-    );
-
-    cartOverlay.classList.remove(
-        "open"
-    );
-
-    document.body.style.overflow =
-        "";
-}
-
-function addToCart(
-    name,
-    price
-) {
-
-    const existing =
-        cart.find(
-            item =>
-                item.name === name
-        );
-
-    if (existing) {
-
-        existing.quantity++;
-
-    } else {
-
-        cart.push({
-            name: name,
-            price: price,
-            quantity: 1
-        });
-
-    }
-
-    saveCart();
-
-    renderCart();
-
-    openCart();
-
-    cartButton.animate(
-        [
-            {
-                transform: "scale(1)"
-            },
-            {
-                transform: "scale(1.08)"
-            },
-            {
-                transform: "scale(1)"
-            }
-        ],
-        {
-            duration: 380,
-            easing:
-                "cubic-bezier(.22,.61,.36,1)"
-        }
-    );
-}
-
-function changeQuantity(
-    index,
-    amount
-) {
-
-    cart[index].quantity += amount;
-
-    if (
-        cart[index].quantity <= 0
-    ) {
-
-        cart.splice(
-            index,
-            1
-        );
-
-    }
-
-    saveCart();
-
-    renderCart();
-}
-
-function removeItem(index) {
-
-    cart.splice(
-        index,
-        1
-    );
-
-    saveCart();
-
-    renderCart();
-}
-
-function renderCart() {
-
-    cartItems.innerHTML = "";
-
-    let total = 0;
-
-    let count = 0;
-
-    if (
-        cart.length === 0
-    ) {
-
-        cartItems.innerHTML = `
-            <p class="cart-empty">
-                Din kundvagn är tom.
-            </p>
-        `;
-
-    }
-
-    cart.forEach(
-        (item, index) => {
-
-            total +=
-                item.price *
-                item.quantity;
-
-            count +=
-                item.quantity;
-
-            const itemElement =
-                document.createElement(
-                    "div"
-                );
-
-            itemElement.className =
-                "cart-item";
-
-            itemElement.innerHTML = `
-
-                <div>
-
-                    <h3>
-                        ${item.name}
-                    </h3>
-
-                    <div class="cart-item-price">
-                        ${item.price} kr / st
-                    </div>
-
-                    <div class="cart-item-controls">
-
-                        <button
-                            class="quantity-button"
-                            type="button"
-                            onclick="changeQuantity(${index}, -1)"
-                        >
-                            −
-                        </button>
-
-                        <span>
-                            ${item.quantity}
-                        </span>
-
-                        <button
-                            class="quantity-button"
-                            type="button"
-                            onclick="changeQuantity(${index}, 1)"
-                        >
-                            +
-                        </button>
-
-                        <button
-                            class="remove-button"
-                            type="button"
-                            onclick="removeItem(${index})"
-                        >
-                            Ta bort
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <div class="cart-item-total">
-                    ${item.price * item.quantity} kr
-                </div>
-
-            `;
-
-            cartItems.appendChild(
-                itemElement
-            );
-
-        }
-    );
-
-    cartCount.textContent =
-        count;
-
-    cartTotal.textContent =
-        total + " kr";
-}
-
-document
-    .querySelectorAll(
-        ".add-to-cart"
-    )
-    .forEach(
-        button => {
-
-            button.addEventListener(
-                "click",
-                () => {
-
-                    addToCart(
-                        button.dataset.name,
-                        Number(
-                            button.dataset.price
-                        )
-                    );
-
-                }
-            );
-
-        }
-    );
-
-cartButton.addEventListener(
-    "click",
-    openCart
-);
-
-cartClose.addEventListener(
-    "click",
-    closeCart
-);
-
-cartOverlay.addEventListener(
-    "click",
-    closeCart
-);
-
-document.addEventListener(
-    "keydown",
-    event => {
-
-        if (
-            event.key === "Escape"
-        ) {
-
-            closeCart();
-
-        }
-
-    }
-);
-
-checkoutButton.addEventListener(
-    "click",
-    () => {
-
-        if (
-            cart.length === 0
-        ) {
-
-            alert(
-                "Din kundvagn är tom."
-            );
-
-            return;
-
-        }
-
-        const stats =
-            getAdminStats();
-
-        stats.purchases =
-            Number(
-                stats.purchases || 0
-            ) + 1;
-
-        saveAdminStats(
-            stats
-        );
-
-        alert(
-            "Vi på Charkt UF ser fram emot att börja sälja skärbrädor. Men vi är inte riktigt där än ;)"
-        );
-
-    }
-);
-
-renderCart();
 
 </script>
 
