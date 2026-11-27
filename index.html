@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>CharktUF | Charkbrädor</title>
-
 <meta name="description" content="CharktUF - Hållbara charkbrädor för alla tillfällen.">
 
 <style>
-
 * {
     margin: 0;
     padding: 0;
@@ -33,8 +31,7 @@ img {
     display: block;
 }
 
-button,
-a {
+button, a {
     font-family: inherit;
 }
 
@@ -58,6 +55,8 @@ a {
 ::-webkit-scrollbar-thumb:hover {
     background: #444;
 }
+
+/* HEADER */
 
 header {
     position: sticky;
@@ -145,9 +144,7 @@ nav a {
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
-    transition:
-        color 0.25s ease,
-        transform 0.25s ease;
+    transition: color 0.25s ease, transform 0.25s ease;
 }
 
 nav a::after {
@@ -171,6 +168,8 @@ nav a:hover::after {
     width: 100%;
 }
 
+/* HERO */
+
 .hero {
     min-height: 680px;
     display: grid;
@@ -193,7 +192,6 @@ nav a:hover::after {
         opacity: 0;
         transform: translateX(-30px);
     }
-
     to {
         opacity: 1;
         transform: translateX(0);
@@ -229,13 +227,8 @@ nav a:hover::after {
 }
 
 @keyframes lineGrow {
-    from {
-        width: 0;
-    }
-
-    to {
-        width: 55px;
-    }
+    from { width: 0; }
+    to { width: 55px; }
 }
 
 .hero p {
@@ -299,10 +292,7 @@ nav a:hover::after {
     min-height: 600px;
     overflow: hidden;
     background:
-        linear-gradient(
-            rgba(0,0,0,0.06),
-            rgba(0,0,0,0.06)
-        ),
+        linear-gradient(rgba(0,0,0,0.06), rgba(0,0,0,0.06)),
         url("hero.jpg");
     background-size: cover;
     background-position: center;
@@ -314,7 +304,6 @@ nav a:hover::after {
         opacity: 0;
         transform: scale(1.035);
     }
-
     to {
         opacity: 1;
         transform: scale(1);
@@ -350,6 +339,8 @@ nav a:hover::after {
     letter-spacing: 5px;
     font-size: 13px;
 }
+
+/* PRODUKTER */
 
 .products {
     padding: 110px 7%;
@@ -459,12 +450,7 @@ nav a:hover::after {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255,255,255,0.18),
-            transparent 45%
-        );
+    background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 45%);
     opacity: 0;
     transition: opacity 0.45s ease;
 }
@@ -560,6 +546,8 @@ nav a:hover::after {
     letter-spacing: 1px;
 }
 
+/* OM OSS */
+
 .about {
     min-height: 580px;
     background: #f3efe8;
@@ -611,6 +599,8 @@ nav a:hover::after {
     line-height: 1.9;
     margin-bottom: 30px;
 }
+
+/* HÅLLBARHET */
 
 .sustainability {
     padding: 110px 7%;
@@ -671,6 +661,8 @@ nav a:hover::after {
     text-align: center;
 }
 
+/* FÖRDELAR */
+
 .features {
     border-top: 1px solid #eee;
     border-bottom: 1px solid #eee;
@@ -704,6 +696,8 @@ nav a:hover::after {
     color: #777;
     font-size: 13px;
 }
+
+/* SOCIALA MEDIER */
 
 .social-section {
     padding: 100px 7%;
@@ -793,6 +787,8 @@ nav a:hover::after {
     color: #777;
 }
 
+/* FOOTER */
+
 footer {
     background: #111;
     color: #fff;
@@ -843,9 +839,7 @@ footer {
     color: #aaa;
     text-decoration: none;
     font-size: 13px;
-    transition:
-        color 0.25s ease,
-        transform 0.25s ease;
+    transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .footer-links a:hover {
@@ -903,6 +897,8 @@ footer {
     font-size: 12px;
 }
 
+/* ADMIN */
+
 .admin-modal {
     position: fixed;
     inset: 0;
@@ -926,6 +922,7 @@ footer {
 }
 
 .admin-box {
+    position: relative;
     width: min(920px, 100%);
     max-height: 90vh;
     overflow: auto;
@@ -1093,8 +1090,568 @@ footer {
     color: #555;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* MOBILANPASSNING */
 
+@media (max-width: 1100px) {
+    header {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .header-logo,
+    .header-logo img {
+        width: 220px;
+    }
+
+    nav {
+        gap: 22px;
+    }
+
+    nav a {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-text {
+        padding: 70px 7%;
+    }
+
+    .product-grid {
+        gap: 20px;
+    }
+
+    .product-content {
+        padding: 20px;
+    }
+
+    .footer-grid {
+        gap: 35px;
+    }
+}
+
+@media (max-width: 900px) {
+    header {
+        height: auto;
+        min-height: 100px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 4%;
+        overflow: visible;
+    }
+
+    header.scrolled {
+        height: auto;
+        min-height: 90px;
+        padding: 7px 4%;
+    }
+
+    .header-logo {
+        width: 190px;
+        height: auto;
+        justify-content: center;
+    }
+
+    .header-logo img {
+        width: 190px;
+        max-height: 65px;
+    }
+
+    header.scrolled .header-logo img {
+        width: 170px;
+        max-height: 55px;
+    }
+
+    nav {
+        grid-column: auto;
+        justify-self: auto;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+        transform: none !important;
+    }
+
+    header.scrolled nav {
+        gap: 8px 22px;
+    }
+
+    nav a {
+        font-size: 10px;
+        padding: 4px 0;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-text {
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 6vw, 62px);
+    }
+
+    .hero-image {
+        min-height: 480px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about {
+        padding: 70px 7%;
+        gap: 25px;
+    }
+
+    .about-logo {
+        padding: 15px;
+    }
+
+    .about-content h2 {
+        font-size: 40px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .footer-grid > div:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* MOBIL */
+
+@media (max-width: 650px) {
+    body {
+        font-size: 14px;
+    }
+
+    header {
+        min-height: 0;
+        gap: 7px;
+        padding: 8px 12px 12px;
+    }
+
+    header.scrolled {
+        min-height: 0;
+        padding: 6px 12px 10px;
+    }
+
+    .header-logo {
+        width: 155px;
+    }
+
+    .header-logo img {
+        width: 155px;
+        max-height: 52px;
+    }
+
+    header.scrolled .header-logo img {
+        width: 145px;
+        max-height: 48px;
+    }
+
+    nav {
+        gap: 5px 15px;
+        justify-content: center;
+    }
+
+    header.scrolled nav {
+        gap: 5px 15px;
+    }
+
+    nav a {
+        font-size: 9px;
+        letter-spacing: 1px;
+        padding: 3px 0;
+    }
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .hero-text {
+        padding: 65px 24px 55px;
+        order: 1;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+    }
+
+    .hero h1 {
+        font-size: clamp(39px, 10vw, 54px);
+        line-height: 1.1;
+        margin-bottom: 22px;
+    }
+
+    .hero-line {
+        margin-bottom: 22px;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .main-button {
+        padding: 15px 20px;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-image {
+        order: 2;
+        min-height: 0;
+        height: 300px;
+        background-position: center;
+    }
+
+    .hero-image::after {
+        bottom: 18px;
+        right: 18px;
+        font-size: 11px;
+    }
+
+    .products {
+        padding: 70px 18px;
+    }
+
+    .section-heading {
+        margin-bottom: 38px;
+    }
+
+    .small-heading {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+        line-height: 1.2;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .leather-product-grid {
+        gap: 25px;
+    }
+
+    .product-image {
+        height: 270px;
+    }
+
+    .product-content {
+        padding: 22px;
+    }
+
+    .product-content h3 {
+        font-size: 25px;
+    }
+
+    .product-description {
+        min-height: 0;
+        font-size: 13px;
+    }
+
+    .product-button {
+        width: 100%;
+        padding: 14px 10px;
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .product-notice {
+        margin-top: 25px;
+        padding: 15px;
+        font-size: 12px;
+    }
+
+    .about {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 65px 23px;
+        gap: 25px;
+    }
+
+    .about-logo {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .about-logo img {
+        width: 240px;
+        max-width: 80%;
+    }
+
+    .about-content {
+        width: 100%;
+        max-width: none;
+    }
+
+    .about-small {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .about-content h2 {
+        font-size: 36px;
+        line-height: 1.2;
+        margin-bottom: 20px;
+    }
+
+    .about-content p {
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .sustainability {
+        padding: 70px 18px;
+    }
+
+    .sustainability-intro {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 35px;
+    }
+
+    .sustainability-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .sustainability-card {
+        padding: 25px 22px;
+    }
+
+    .sustainability-card h3 {
+        font-size: 24px;
+    }
+
+    .sustainability-card p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .sustainability-card.full {
+        grid-column: auto;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        padding: 25px 20px;
+    }
+
+    .feature {
+        padding: 22px 10px;
+    }
+
+    .feature:not(:last-child) {
+        border-right: 0;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .feature h3 {
+        font-size: 19px;
+    }
+
+    .social-section {
+        padding: 70px 18px;
+    }
+
+    .social-section h2 {
+        font-size: 35px;
+    }
+
+    .social-section > p {
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+
+    .social-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .social-card {
+        min-height: 150px;
+    }
+
+    footer {
+        padding: 55px 23px 22px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-bottom: 35px;
+    }
+
+    .footer-grid > div:first-child {
+        grid-column: auto;
+    }
+
+    .footer-logo {
+        width: 165px;
+    }
+
+    .footer-description {
+        max-width: 100%;
+    }
+
+    .footer-title {
+        margin-bottom: 14px;
+    }
+
+    .footer-links {
+        gap: 12px;
+    }
+
+    .footer-email-display {
+        overflow-wrap: anywhere;
+        line-height: 1.9;
+    }
+
+    .copyright {
+        font-size: 11px;
+        line-height: 1.7;
+        padding-top: 20px;
+    }
+
+    /* ADMIN PÅ MOBIL */
+
+    .admin-modal {
+        padding: 10px;
+        align-items: center;
+    }
+
+    .admin-box {
+        width: 100%;
+        max-height: 92vh;
+        padding: 25px 18px;
+    }
+
+    .admin-close {
+        top: 10px;
+        right: 13px;
+        font-size: 28px;
+    }
+
+    .admin-box h2 {
+        font-size: 30px;
+    }
+
+    .admin-box p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 20px 0;
+    }
+
+    .admin-stat {
+        padding: 18px;
+    }
+
+    .admin-stat strong {
+        font-size: 32px;
+    }
+
+    .admin-stat span {
+        font-size: 9px;
+    }
+
+    .admin-actions {
+        flex-direction: column;
+    }
+
+    .admin-button {
+        width: 100%;
+    }
+
+    .admin-note {
+        font-size: 11px;
+    }
+}
+
+/* EXTRA SMÅ MOBILER */
+
+@media (max-width: 380px) {
+    nav {
+        gap: 4px 10px;
+    }
+
+    nav a {
+        font-size: 8px;
+        letter-spacing: 0.7px;
+    }
+
+    .hero-text {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .product-image {
+        height: 230px;
+    }
+
+    .about-content h2 {
+        font-size: 32px;
+    }
+
+    .product-button {
+        font-size: 8px;
+        letter-spacing: 0.8px;
+    }
+}
+
+/* TOUCHSKÄRMAR */
+
+@media (hover: none) {
+    .product-card:hover,
+    .social-card:hover,
+    .sustainability-card:hover,
+    .feature:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .hero-image:hover::before {
+        transform: translateX(-130%);
+    }
+}
+
+/* MINSKAD RÖRELSE */
+
+@media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
@@ -1104,7 +1661,6 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
-
 </style>
 </head>
 
@@ -1189,9 +1745,7 @@ footer {
 
             <div class="product-content">
 
-                <h3>
-                    Liten
-                </h3>
+                <h3>Liten</h3>
 
                 <p class="product-description">
                     En smidig och hållbar
@@ -1199,9 +1753,7 @@ footer {
                     tillfällen.
                 </p>
 
-                <div class="price">
-                    299 kr
-                </div>
+                <div class="price">299 kr</div>
 
                 <a
                     class="product-button instagram-order-button ripple-button"
@@ -1226,9 +1778,7 @@ footer {
 
             <div class="product-content">
 
-                <h3>
-                    Medium
-                </h3>
+                <h3>Medium</h3>
 
                 <p class="product-description">
                     En större yta med gott om
@@ -1236,9 +1786,7 @@ footer {
                     tillbehör.
                 </p>
 
-                <div class="price">
-                    399 kr
-                </div>
+                <div class="price">399 kr</div>
 
                 <a
                     class="product-button instagram-order-button ripple-button"
@@ -1263,9 +1811,7 @@ footer {
 
             <div class="product-content">
 
-                <h3>
-                    Stor
-                </h3>
+                <h3>Stor</h3>
 
                 <p class="product-description">
                     En rejäl charkbräda skapad
@@ -1273,9 +1819,7 @@ footer {
                     dukningar.
                 </p>
 
-                <div class="price">
-                    499 kr
-                </div>
+                <div class="price">499 kr</div>
 
                 <a
                     class="product-button instagram-order-button ripple-button"
@@ -1301,13 +1845,9 @@ footer {
 
     <div class="section-heading reveal" style="margin-top: 105px;">
 
-        <div class="small-heading">
-            TILLBEHÖR
-        </div>
+        <div class="small-heading">TILLBEHÖR</div>
 
-        <h2>
-            Läderband
-        </h2>
+        <h2>Läderband</h2>
 
         <div class="heading-line"></div>
 
@@ -1318,28 +1858,19 @@ footer {
         <article class="product-card reveal">
 
             <div class="product-image">
-
-                <img
-                    src="läderband.jpg"
-                    alt="Läderband till CharktUF charkbräda"
-                >
-
+                <img src="läderband.jpg" alt="Läderband till CharktUF charkbräda">
             </div>
 
             <div class="product-content">
 
-                <h3>
-                    Läderband
-                </h3>
+                <h3>Läderband</h3>
 
                 <p class="product-description">
                     Ett hållbart läderband som kan fästas på
                     charkbrädan och enkelt tas av och på.
                 </p>
 
-                <div class="price">
-                    49 kr
-                </div>
+                <div class="price">49 kr</div>
 
                 <a
                     class="product-button instagram-order-button ripple-button"
@@ -1363,16 +1894,12 @@ footer {
 <section class="about" id="omoss">
 
     <div class="about-logo reveal">
-
         <img src="logo.png" alt="CharktUF logotyp">
-
     </div>
 
     <div class="about-content reveal">
 
-        <div class="about-small">
-            OM CHARKTUF
-        </div>
+        <div class="about-small">OM CHARKTUF</div>
 
         <h2>
             Hållbarhet,
@@ -1415,13 +1942,9 @@ footer {
 
         <div class="section-heading reveal">
 
-            <div class="small-heading">
-                HÅLLBARHET
-            </div>
+            <div class="small-heading">HÅLLBARHET</div>
 
-            <h2>
-                Vår affärsidé
-            </h2>
+            <h2>Vår affärsidé</h2>
 
             <div class="heading-line"></div>
 
@@ -1437,9 +1960,7 @@ footer {
 
             <article class="sustainability-card reveal">
 
-                <h3>
-                    Återbruk av trä
-                </h3>
+                <h3>Återbruk av trä</h3>
 
                 <p>
                     På CharktUF skapar vi hållbara och funktionella skärbrädor
@@ -1454,9 +1975,7 @@ footer {
 
             <article class="sustainability-card reveal">
 
-                <h3>
-                    Spillbitar av läder
-                </h3>
+                <h3>Spillbitar av läder</h3>
 
                 <p>
                     För att göra våra produkter ännu mer hållbara använder vi
@@ -1470,9 +1989,7 @@ footer {
 
             <article class="sustainability-card full reveal">
 
-                <h3>
-                    Hållbarhet med mening
-                </h3>
+                <h3>Hållbarhet med mening</h3>
 
                 <p>
                     Vår affärsidé bygger på att kombinera hållbarhet, funktion
@@ -1492,52 +2009,27 @@ footer {
 <section class="features">
 
     <div class="feature reveal">
-
-        <h3>
-            Hög kvalitet
-        </h3>
-
-        <p>
-            Fokus på kvalitet och design
-        </p>
-
+        <h3>Hög kvalitet</h3>
+        <p>Fokus på kvalitet och design</p>
     </div>
 
     <div class="feature reveal">
-
-        <h3>
-            Perfekt present
-        </h3>
-
-        <p>
-            För många olika tillfällen
-        </p>
-
+        <h3>Perfekt present</h3>
+        <p>För många olika tillfällen</p>
     </div>
 
     <div class="feature reveal">
-
-        <h3>
-            Skapad med omtanke
-        </h3>
-
-        <p>
-            För stunder värda att dela
-        </p>
-
+        <h3>Skapad med omtanke</h3>
+        <p>För stunder värda att dela</p>
     </div>
 
 </section>
 
 <section class="social-section" id="sociala">
 
-    <div class="eyebrow">
-        FÖLJ CHARKTUF
-    </div>
+    <div class="eyebrow">FÖLJ CHARKTUF</div>
 
-    <h2>
-        Följ vår resa
-    </h2>
+    <h2>Följ vår resa</h2>
 
     <p>
         Följ CharktUF på sociala medier
@@ -1558,13 +2050,8 @@ footer {
                 <img src="tiktok.jpg" alt="">
             </div>
 
-            <strong>
-                TIKTOK
-            </strong>
-
-            <span>
-                @charktuf
-            </span>
+            <strong>TIKTOK</strong>
+            <span>@charktuf</span>
 
         </a>
 
@@ -1579,13 +2066,8 @@ footer {
                 <img src="instagram.jpg" alt="">
             </div>
 
-            <strong>
-                INSTAGRAM
-            </strong>
-
-            <span>
-                @charktuf
-            </span>
+            <strong>INSTAGRAM</strong>
+            <span>@charktuf</span>
 
         </a>
 
@@ -1600,13 +2082,8 @@ footer {
                 <img src="facebook.jpg" alt="">
             </div>
 
-            <strong>
-                FACEBOOK
-            </strong>
-
-            <span>
-                CharktUF
-            </span>
+            <strong>FACEBOOK</strong>
+            <span>CharktUF</span>
 
         </a>
 
@@ -1621,9 +2098,7 @@ footer {
         <div>
 
             <div class="footer-logo">
-
                 <img src="logo.png" alt="CharktUF logotyp">
-
             </div>
 
             <p class="footer-description">
@@ -1634,27 +2109,15 @@ footer {
 
             <div class="footer-socials">
 
-                <a
-                    href="https://www.tiktok.com/@charktuf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a href="https://www.tiktok.com/@charktuf" target="_blank" rel="noopener noreferrer">
                     TikTok
                 </a>
 
-                <a
-                    href="https://www.instagram.com/charktuf/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a href="https://www.instagram.com/charktuf/" target="_blank" rel="noopener noreferrer">
                     Instagram
                 </a>
 
-                <a
-                    href="https://www.facebook.com/profile.php?id=61593841111616&locale=sv_SE"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a href="https://www.facebook.com/profile.php?id=61593841111616&locale=sv_SE" target="_blank" rel="noopener noreferrer">
                     Facebook
                 </a>
 
@@ -1677,6 +2140,7 @@ footer {
                 <a href="mailto:charktuf@gmail.com">
                     charktuf@gmail.com
                 </a>
+
                 <span> (mejla helst inte)</span>
 
             </p>
@@ -1685,65 +2149,33 @@ footer {
 
         <div>
 
-            <h3 class="footer-title">
-                SNABBLÄNKAR
-            </h3>
+            <h3 class="footer-title">SNABBLÄNKAR</h3>
 
             <div class="footer-links">
-
-                <a href="#hem">
-                    Hem
-                </a>
-
-                <a href="#produkter">
-                    Produkter
-                </a>
-
-                <a href="#omoss">
-                    Om oss
-                </a>
-
-                <a href="#hallbarhet">
-                    Hållbarhet
-                </a>
-
-                <a href="#sociala">
-                    Sociala medier
-                </a>
-
+                <a href="#hem">Hem</a>
+                <a href="#produkter">Produkter</a>
+                <a href="#omoss">Om oss</a>
+                <a href="#hallbarhet">Hållbarhet</a>
+                <a href="#sociala">Sociala medier</a>
             </div>
 
         </div>
 
         <div>
 
-            <h3 class="footer-title">
-                FÖLJ OSS
-            </h3>
+            <h3 class="footer-title">FÖLJ OSS</h3>
 
             <div class="footer-links">
 
-                <a
-                    href="https://www.instagram.com/charktuf/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a href="https://www.instagram.com/charktuf/" target="_blank" rel="noopener noreferrer">
                     Instagram — @charktuf
                 </a>
 
-                <a
-                    href="https://www.tiktok.com/@charktuf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a href="https://www.tiktok.com/@charktuf" target="_blank" rel="noopener noreferrer">
                     TikTok — @charktuf
                 </a>
 
-                <a
-                    href="https://www.facebook.com/profile.php?id=61593841111616&locale=sv_SE"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a href="https://www.facebook.com/profile.php?id=61593841111616&locale=sv_SE" target="_blank" rel="noopener noreferrer">
                     Facebook — CharktUF
                 </a>
 
@@ -1759,6 +2191,7 @@ footer {
     </div>
 
 </footer>
+
 <div class="admin-modal" id="adminModal" aria-hidden="true">
 
     <div class="admin-box">
@@ -1778,9 +2211,7 @@ footer {
                 CHARKTUF • ÄGARE
             </div>
 
-            <h2>
-                Huvudadmin
-            </h2>
+            <h2>Huvudadmin</h2>
 
             <p>
                 Ange ägarlösenordet för att öppna kontrollpanelen.
@@ -1818,9 +2249,7 @@ footer {
                     CHARKTUF • HUVUDADMIN
                 </div>
 
-                <h2>
-                    Översikt
-                </h2>
+                <h2>Översikt</h2>
 
                 <p>
                     Statistik som registreras av denna webbplats.
@@ -1849,9 +2278,7 @@ footer {
 
             <div class="admin-section">
 
-                <div class="admin-kicker">
-                    STATISTIK
-                </div>
+                <div class="admin-kicker">STATISTIK</div>
 
                 <p id="adminUpdated">
                     Uppdateras automatiskt.
@@ -1882,8 +2309,7 @@ footer {
 </div>
 
 <script>
-
-const OWNER_PASSWORD = "BYT_TILL_EGET_LÖSENORD";
+const OWNER_PASSWORD = "CharktUF2009";
 const ADMIN_STATS_KEY = "charktuf_admin_stats_v2";
 const ADMIN_TAB_KEY = "charktuf_admin_unlocked_v1";
 
@@ -1924,8 +2350,7 @@ function saveAdminStats(stats) {
 function registerPageView() {
     const stats = getAdminStats();
 
-    stats.views =
-        Number(stats.views || 0) + 1;
+    stats.views = Number(stats.views || 0) + 1;
 
     saveAdminStats(stats);
 }
@@ -1935,42 +2360,33 @@ const adminTabId =
     Math.random().toString(36).slice(2);
 
 function markAdminTabAlive() {
-
     const stats = getAdminStats();
 
     stats.tabs = stats.tabs || {};
-
     stats.tabs[adminTabId] = Date.now();
 
-    const cutoff =
-        Date.now() - 30000;
+    const cutoff = Date.now() - 30000;
 
     Object.keys(stats.tabs).forEach(id => {
-
         if (stats.tabs[id] < cutoff) {
             delete stats.tabs[id];
         }
-
     });
 
     saveAdminStats(stats);
 }
 
 function getOnlineCount() {
-
     const stats = getAdminStats();
 
     stats.tabs = stats.tabs || {};
 
-    const cutoff =
-        Date.now() - 30000;
+    const cutoff = Date.now() - 30000;
 
     Object.keys(stats.tabs).forEach(id => {
-
         if (stats.tabs[id] < cutoff) {
             delete stats.tabs[id];
         }
-
     });
 
     saveAdminStats(stats);
@@ -1979,7 +2395,6 @@ function getOnlineCount() {
 }
 
 function updateAdminDashboard() {
-
     if (!adminViews) return;
 
     const stats = getAdminStats();
@@ -1995,394 +2410,202 @@ function updateAdminDashboard() {
 
     adminUpdated.textContent =
         "Senast uppdaterad: " +
-        new Date().toLocaleTimeString(
-            "sv-SE",
-            {
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit"
-            }
-        );
+        new Date().toLocaleTimeString("sv-SE", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
 }
 
 function openAdmin() {
-
     adminModal.classList.add("open");
 
-    adminModal.setAttribute(
-        "aria-hidden",
-        "false"
-    );
+    adminModal.setAttribute("aria-hidden", "false");
 
     adminPassword.value = "";
-
     adminError.textContent = "";
 
     const unlocked =
-        sessionStorage.getItem(
-            ADMIN_TAB_KEY
-        ) === "1";
+        sessionStorage.getItem(ADMIN_TAB_KEY) === "1";
 
-    adminLogin.hidden =
-        unlocked;
-
-    adminDashboard.hidden =
-        !unlocked;
+    adminLogin.hidden = unlocked;
+    adminDashboard.hidden = !unlocked;
 
     if (unlocked) {
-
         updateAdminDashboard();
-
     } else {
-
-        setTimeout(
-            () => adminPassword.focus(),
-            100
-        );
-
+        setTimeout(() => adminPassword.focus(), 100);
     }
 }
 
 function closeAdmin() {
-
     adminModal.classList.remove("open");
 
-    adminModal.setAttribute(
-        "aria-hidden",
-        "true"
-    );
+    adminModal.setAttribute("aria-hidden", "true");
 }
 
 function loginAdmin() {
-
-    if (
-        adminPassword.value ===
-        OWNER_PASSWORD
-    ) {
-
-        sessionStorage.setItem(
-            ADMIN_TAB_KEY,
-            "1"
-        );
+    if (adminPassword.value === OWNER_PASSWORD) {
+        sessionStorage.setItem(ADMIN_TAB_KEY, "1");
 
         adminLogin.hidden = true;
-
         adminDashboard.hidden = false;
-
         adminError.textContent = "";
 
         updateAdminDashboard();
-
     } else {
-
-        adminError.textContent =
-            "Fel lösenord.";
-
+        adminError.textContent = "Fel lösenord.";
         adminPassword.select();
-
     }
 }
 
 let logoClickCount = 0;
 let logoClickTimer = null;
 
-adminLogoTrigger.addEventListener(
-    "click",
-    event => {
+adminLogoTrigger.addEventListener("click", event => {
+    event.preventDefault();
 
-        event.preventDefault();
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+    logoClickCount++;
 
-        logoClickCount++;
+    clearTimeout(logoClickTimer);
 
-        clearTimeout(
-            logoClickTimer
-        );
+    logoClickTimer = setTimeout(() => {
+        logoClickCount = 0;
+    }, 1500);
 
-        logoClickTimer =
-            setTimeout(() => {
-
-                logoClickCount = 0;
-
-            }, 1500);
-
-        if (
-            logoClickCount === 3
-        ) {
-
-            clearTimeout(
-                logoClickTimer
-            );
-
-            logoClickCount = 0;
-
-            openAdmin();
-
-        }
-
+    if (logoClickCount === 3) {
+        clearTimeout(logoClickTimer);
+        logoClickCount = 0;
+        openAdmin();
     }
-);
+});
 
-adminClose.addEventListener(
-    "click",
-    closeAdmin
-);
+adminClose.addEventListener("click", closeAdmin);
 
-adminModal.addEventListener(
-    "click",
-    event => {
-
-        if (
-            event.target === adminModal
-        ) {
-            closeAdmin();
-        }
-
+adminModal.addEventListener("click", event => {
+    if (event.target === adminModal) {
+        closeAdmin();
     }
-);
+});
 
-adminLoginButton.addEventListener(
-    "click",
-    loginAdmin
-);
+adminLoginButton.addEventListener("click", loginAdmin);
 
-adminPassword.addEventListener(
-    "keydown",
-    event => {
-
-        if (event.key === "Enter") {
-            loginAdmin();
-        }
-
+adminPassword.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        loginAdmin();
     }
-);
+});
 
-adminReset.addEventListener(
-    "click",
-    () => {
+adminReset.addEventListener("click", () => {
+    if (confirm("Nollställa lokal statistik på denna enhet?")) {
+        localStorage.removeItem(ADMIN_STATS_KEY);
 
-        if (
-            confirm(
-                "Nollställa lokal statistik på denna enhet?"
-            )
-        ) {
-
-            localStorage.removeItem(
-                ADMIN_STATS_KEY
-            );
-
-            registerPageView();
-
-            markAdminTabAlive();
-
-            updateAdminDashboard();
-
-        }
-
+        registerPageView();
+        markAdminTabAlive();
+        updateAdminDashboard();
     }
-);
+});
 
-document.addEventListener(
-    "keydown",
-    event => {
-
-        if (
-            event.key === "Escape" &&
-            adminModal.classList.contains("open")
-        ) {
-
-            closeAdmin();
-
-        }
-
+document.addEventListener("keydown", event => {
+    if (
+        event.key === "Escape" &&
+        adminModal.classList.contains("open")
+    ) {
+        closeAdmin();
     }
-);
+});
 
 registerPageView();
-
 markAdminTabAlive();
 
-setInterval(
-    markAdminTabAlive,
-    10000
-);
+setInterval(markAdminTabAlive, 10000);
 
-setInterval(
-    () => {
+setInterval(() => {
+    if (
+        adminModal.classList.contains("open") &&
+        !adminDashboard.hidden
+    ) {
+        updateAdminDashboard();
+    }
+}, 5000);
 
-        if (
-            adminModal.classList.contains("open") &&
-            !adminDashboard.hidden
-        ) {
+/* HEADER VID SKROLLNING */
 
-            updateAdminDashboard();
-
-        }
-
-    },
-    5000
-);
-
-const siteHeader =
-    document.getElementById(
-        "siteHeader"
-    );
+const siteHeader = document.getElementById("siteHeader");
 
 let ticking = false;
 
 function updateHeader() {
-
     if (window.scrollY > 80) {
-
-        siteHeader.classList.add(
-            "scrolled"
-        );
-
+        siteHeader.classList.add("scrolled");
     } else if (window.scrollY < 20) {
-
-        siteHeader.classList.remove(
-            "scrolled"
-        );
-
+        siteHeader.classList.remove("scrolled");
     }
 
     ticking = false;
 }
 
-window.addEventListener(
-    "scroll",
-    () => {
-
-        if (!ticking) {
-
-            window.requestAnimationFrame(
-                updateHeader
-            );
-
-            ticking = true;
-
-        }
-
-    },
-    {
-        passive: true
+window.addEventListener("scroll", () => {
+    if (!ticking) {
+        window.requestAnimationFrame(updateHeader);
+        ticking = true;
     }
-);
+}, {
+    passive: true
+});
 
 updateHeader();
 
-const revealElements =
-    document.querySelectorAll(
-        ".reveal"
-    );
+/* ANIMATIONER NÄR ELEMENT VISAS */
 
-const revealObserver =
-    new IntersectionObserver(
-        entries => {
+const revealElements = document.querySelectorAll(".reveal");
 
-            entries.forEach(
-                entry => {
-
-                    if (
-                        entry.isIntersecting
-                    ) {
-
-                        entry.target.classList.add(
-                            "visible"
-                        );
-
-                        revealObserver.unobserve(
-                            entry.target
-                        );
-
-                    }
-
-                }
-            );
-
-        },
-        {
-            threshold: 0.12,
-            rootMargin:
-                "0px 0px -40px 0px"
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
         }
-    );
+    });
+}, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -40px 0px"
+});
 
-revealElements.forEach(
-    element =>
-        revealObserver.observe(
-            element
-        )
-);
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
 
-document
-    .querySelectorAll(
-        ".ripple-button"
-    )
-    .forEach(
-        button => {
+/* RIPPLE-EFFEKT PÅ KNAPPAR */
 
-            button.addEventListener(
-                "click",
-                function(event) {
+document.querySelectorAll(".ripple-button").forEach(button => {
+    button.addEventListener("click", function(event) {
+        const rect = this.getBoundingClientRect();
 
-                    const rect =
-                        this.getBoundingClientRect();
+        const ripple = document.createElement("span");
 
-                    const ripple =
-                        document.createElement(
-                            "span"
-                        );
+        const size = Math.max(rect.width, rect.height);
 
-                    const size =
-                        Math.max(
-                            rect.width,
-                            rect.height
-                        );
+        ripple.className = "ripple";
+        ripple.style.width = size + "px";
+        ripple.style.height = size + "px";
 
-                    ripple.className =
-                        "ripple";
+        ripple.style.left =
+            (event.clientX - rect.left - size / 2) + "px";
 
-                    ripple.style.width =
-                        size + "px";
+        ripple.style.top =
+            (event.clientY - rect.top - size / 2) + "px";
 
-                    ripple.style.height =
-                        size + "px";
+        this.appendChild(ripple);
 
-                    ripple.style.left =
-                        (
-                            event.clientX -
-                            rect.left -
-                            size / 2
-                        ) + "px";
-
-                    ripple.style.top =
-                        (
-                            event.clientY -
-                            rect.top -
-                            size / 2
-                        ) + "px";
-
-                    this.appendChild(
-                        ripple
-                    );
-
-                    setTimeout(
-                        () =>
-                            ripple.remove(),
-                        600
-                    );
-
-                }
-            );
-
-        }
-    );
-
+        setTimeout(() => ripple.remove(), 600);
+    });
+});
 </script>
 
 </body>
